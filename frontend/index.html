@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abnormal Detection Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Abnormal Behavior Detection Demo</h1>
+    <p>Backend must be running at http://127.0.0.1:8000</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Backend Connection</h2>
+      <div class="row">
+        <input id="backendUrl" type="text" value="http://127.0.0.1:8000" style="width:360px">
+        <button id="saveBackendUrl">Save</button>
+        <button id="testBackend">Test</button>
+        <span id="connStatus" class="conn bad">Disconnected</span>
+        <span id="modelStatus" class="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Live Camera</h2>
+      <div class="row">
+        <div class="video-wrap">
+          <video id="webcamVideo" autoplay muted playsinline></video>
+          <div id="alertBanner">ALERT</div>
+        </div>
+        <div class="panel">
+          <div class="field">
+            <label>Segment length (seconds)</label>
+            <select id="chunkSeconds">
+              <option value="0.5">0.5</option>
+              <option value="1">1</option>
+              <option value="3">3</option>
+              <option value="5">5</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+          <div class="buttons">
+            <button id="startLive">Start Live</button>
+            <button id="stopLive" disabled>Stop Live</button>
+          </div>
+          <div class="status">
+            <span id="liveStatus">Idle</span>
+          </div>
+          <div class="status">
+            <span id="codecInfo">Codec: auto</span>
+          </div>
+          <pre id="liveRaw" class="raw"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Upload Video</h2>
+      <div class="row">
+        <input type="file" id="fileInput" accept="video/*">
+        <button id="uploadBtn">Detect</button>
+      </div>
+      <div class="status">
+        <span id="uploadStatus">No result</span>
+      </div>
+      <pre id="uploadRaw" class="raw"></pre>
+    </section>
+
+    <section>
+      <h2>Logs</h2>
+      <div class="row">
+        <div class="panel">
+          <div class="field-group">
+            <label><input type="checkbox" class="csv-field" value="timestamp" checked> timestamp</label>
+            <label><input type="checkbox" class="csv-field" value="source" checked> source</label>
+            <label><input type="checkbox" class="csv-field" value="filename" checked> filename</label>
+            <label><input type="checkbox" class="csv-field" value="is_abnormal" checked> is_abnormal</label>
+            <label><input type="checkbox" class="csv-field" value="confidence" checked> confidence</label>
+          </div>
+          <button id="downloadCsv">Download CSV</button>
+        </div>
+      </div>
+      <table id="logsTable">
+        <thead>
+          <tr>
+            <th>timestamp</th>
+            <th>source</th>
+            <th>filename</th>
+            <th>is_abnormal</th>
+            <th>confidence</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+<html>
